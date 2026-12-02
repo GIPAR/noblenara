@@ -67,6 +67,8 @@ double posX = 0.0;                // Variáveis para odometria
 double posY = 0.0;
 double theta = 0.0;
 
+bool imu_ok = false;
+unsigned long last_imu_retry_ms = 0;
 bool wheel_telemetry_ready = false; // Variáveis da WheelTelemetry
 bool command_received = false;
 bool watchdog_active = false;
@@ -288,7 +290,16 @@ void callback_encoder(){
   }
 }
 
+bool init_imu(){
+  if (!mpu.begin()) return false;
+  mpu.setAccelerometerRange(MPU6050_RANGE_8_G);
+  mpu.setGyroRange(MPU6050_RANGE_500_DEG);
+  mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
+  return true;
+}
+
 void callback_imu(){
+  if (!imu_ok) return;
   sensors_event_t a, g, temp;
   mpu.getEvent(&a, &g, &temp);
 
@@ -320,6 +331,7 @@ void callback_imu(){
 //                        FUNÇÕES AUXILIARES
 void callback_battery(rcl_timer_t * timer, int64_t last_call_time){
   if (timer == NULL) return;
+  if (!imu_ok && millis() - last_imu_retry_ms >= 2000) { last_imu_retry_ms = millis(); imu_ok = init_imu(); }
 
   float raw1 = analogRead(VOLTAGE1_PIN);
   float voltage1 = raw1 * (3.3f / 4095.1f) * VOLTAGE_RATIO;
@@ -449,15 +461,7 @@ void setup() {
   encoderRight.clearCount();
 
   // IMU - Inicializar MPU6050
-  if (!mpu.begin()) {
-    while (1) {
-      delay(10);
-    }
-  }
-
-  mpu.setAccelerometerRange(MPU6050_RANGE_8_G);
-  mpu.setGyroRange(MPU6050_RANGE_500_DEG);
-  mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
+  imu_ok = init_imu();
 
   // MCPWM (Modulo PWN Física da ESP32)
   mcpwm_gpio_init(MCPWM_UNIT_0, MCPWM0A, MOTOR_LEFT_RPWM);
