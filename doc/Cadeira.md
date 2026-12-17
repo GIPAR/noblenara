@@ -35,6 +35,8 @@ O projeto do código da ESP32 pode ser encontrado em /nara-main/Circuito/ESP32, 
 
 Vale ressaltar que apenas com estas etapas não é possível utilizar a ESP32 diretamente. Neste tipo de código que esta sendo utilizado (micro-ros), ele necessita de um agente que vai intermediar a comunicação entre a ESP32 e a Jetson. Neste projeto, esse agente será preparado nos passos a seguir por meio de um *container*
 
+Para detalhes sobre o controlador PI discreto (IMC 330), perfilamento de movimento em Curva-S, proteções de hardware e tópicos da ESP32, consulte [Controle PI Discreto, Curva-S e Firmware da ESP32](/doc/Documentos/controle_pi_esp32.md).
+
 ### 3 - Instalação dos Containers
 
 Um container é um pacote que inclúi todas as dependências necessárias para rodar uma aplicação. Ele é preparado por meio da plataforma denominada [Docker](https://docs.docker.com/get-started/get-docker/), sendo recomendado o seu entendimento antes de prosseguir com os próximos passos
