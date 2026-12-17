@@ -1,0 +1,2 @@
+etapa,sentido,alvo_mps,duracao_s,n_amostras_ativas,v_E_med_final_mps,v_D_med_final_mps,erro_E_mps,erro_D_mps,v_E_pico_mps,v_D_pico_mps,pwm_E_med_final_pct,pwm_D_med_final_pct
+1,frente,0.05,2.5,36,0.0005,0.002,0.0495,0.048,0.0183,0.0367,12.14,13.77

@@ -125,3 +125,10 @@ cd nara-main/Circuito/ESP32
 pio run
 pio run -t upload
 ```
+
+---
+
+## 6. Dados Experimentais Coletados
+
+Todos os **123 arquivos `.csv`** coletados nas etapas de identificação da planta (`15/12/2026`), validação experimental do PI IMC 330 (`16/12/2026`) e ensaios de frenagem em Curva-S com IMU (`17/12/2026`) estão organizados em [`nara-main/Circuito/dados para construção do pid/`](../../nara-main/Circuito/dados%20para%20constru%C3%A7%C3%A3o%20do%20pid/README.md).
+
