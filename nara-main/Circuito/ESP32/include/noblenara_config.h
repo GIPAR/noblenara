@@ -47,13 +47,49 @@
 #define MOTOR_RIGHT_LPWM 27
 #define MOTOR_RIGHT_RPWM 14
 
-#define lK_P 25.0     // P Left
-#define lK_I 30.0  // I
-#define lK_D 0.0     // D
+// Ganhos PI IMC 330 validados em bancada (16/12/2026)
+#define lK_P 2.6189213f       // P Left  (%/m/s)
+#define lK_I 100.5004378f     // I Left  (%/m)
+#define lK_D 0.0f             // D Left
+#define lDEADBAND_FF 9.7810764f   // Compensacao aditiva de zona morta Left (%)
 
-#define rK_P 25.0     // P Right
-#define rK_I 30.0  // I
-#define rK_D 0.0     // D
+#define rK_P 2.8982206f       // P Right (%/m/s)
+#define rK_I 93.0403012f      // I Right (%/m)
+#define rK_D 0.0f             // D Right
+#define rDEADBAND_FF 11.6136104f  // Compensacao aditiva de zona morta Right (%)
+
+//=============================================================================
+// GERENCIAMENTO DE MOVIMENTO (CURVA-S E POUSO SUAVE)
+//=============================================================================
+#define lPLANT_GAIN 0.0268878f    // Ganho estatico Hammerstein Left ((m/s)/%PWM)
+#define lPLANT_TAU_S 0.0260588f   // Constante de tempo Left (s)
+#define rPLANT_GAIN 0.0289749f    // Ganho estatico Hammerstein Right ((m/s)/%PWM)
+#define rPLANT_TAU_S 0.0311502f   // Constante de tempo Right (s)
+#define VELOCITY_FF_ALPHA 0.90f   // Fracao de feedforward 2-DOF da referencia
+
+#define LINEAR_ACCEL_MAX_MPS2 2.40f
+#define LINEAR_DECEL_MAX_MPS2 5.60f
+#define LINEAR_JERK_MAX_MPS3 22.00f
+#define LINEAR_DECEL_JERK_MAX_MPS3 85.00f
+#define ANGULAR_ACCEL_MAX_RADPS2 4.50f
+#define ANGULAR_DECEL_MAX_RADPS2 10.50f
+#define ANGULAR_JERK_MAX_RADPS3 30.00f
+#define ANGULAR_DECEL_JERK_MAX_RADPS3 130.00f
+
+#define WATCHDOG_DECEL_MAX_MPS2 6.50f
+#define WATCHDOG_JERK_MAX_MPS3 110.00f
+#define WATCHDOG_ANGULAR_DECEL_MAX_RADPS2 12.00f
+#define WATCHDOG_ANGULAR_JERK_MAX_RADPS3 150.00f
+
+#define MAX_CMD_LINEAR_MPS 2.00f
+#define MAX_CMD_ANGULAR_RADPS 2.50f
+#define TARGET_ZERO_EPS_MPS 0.005f
+#define MEASURED_STOP_EPS_MPS 0.025f
+#define DEADBAND_TAPER_MPS 0.050f
+#define STOP_SETTLE_STREAK 2
+#define STOP_SETTLE_TIMEOUT_S 0.25f
+#define REVERSE_PLUG_ERR_MPS 0.20f
+#define HW_LOOP_TIMEOUT_US 150000
 
 //=============================================================================
 // CONFIGURAÇÕES DA BATERIA
